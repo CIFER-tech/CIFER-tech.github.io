@@ -1,6 +1,6 @@
 # CIFER.tech 出品者サイト
 
-Unity Asset Store の出品者プロフィールに載せる Web サイトです。英語と日本語のページが 3 つずつあり、cifer.tech で GitHub Pages から公開する前提です。
+Unity Asset Store の出品者プロフィールに載せる Web サイトです。英語と日本語のページが 3 つずつと、両方を併記した連絡先のページがあり、cifer.tech で GitHub Pages から公開する前提です。
 
 ## ファイル
 
@@ -9,6 +9,7 @@ Unity Asset Store の出品者プロフィールに載せる Web サイトです
 | `index.html` / `ja/index.html` | ホーム (英語 / 日本語) |
 | `uitkimgui/index.html` / `ja/uitkimgui/index.html` | UitkImgui の紹介 |
 | `support/index.html` / `ja/support/index.html` | サポート (問い合わせ先) |
+| `contact/index.html` | 連絡先 (英語と日本語を 1 ページに併記) |
 | `404.html` | ページが見つからないとき |
 | `assets/style.css` | 見た目 (ライト / ダーク対応) |
 | `assets/favicon.svg` | タブのアイコン |
@@ -17,7 +18,7 @@ Unity Asset Store の出品者プロフィールに載せる Web サイトです
 
 ## 問い合わせ先と画面写真
 
-問い合わせ先は support@cifer.tech だけです (サポートページ)。
+問い合わせ先は support@cifer.tech だけです (連絡先とサポートのページ)。
 
 画面写真を載せるときは `assets/uitkimgui.png` (1280×720 程度) を置き、`uitkimgui/index.html` の最初の `</section>` の後に次を足します。日本語版 `ja/uitkimgui/index.html` では `src` を `../../assets/uitkimgui.png` にします。
 
