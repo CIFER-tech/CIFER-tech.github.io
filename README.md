@@ -1,0 +1,53 @@
+# CIFER.tech 出品者サイト
+
+Unity Asset Store の出品者プロフィールに載せる Web サイトです。英語と日本語のページが 3 つずつあり、cifer.tech で GitHub Pages から公開する前提です。
+
+## ファイル
+
+| ファイル | 中身 |
+| --- | --- |
+| `index.html` / `ja/index.html` | ホーム (英語 / 日本語) |
+| `uitkimgui/index.html` / `ja/uitkimgui/index.html` | UitkImgui の紹介 |
+| `support/index.html` / `ja/support/index.html` | サポート (問い合わせ先) |
+| `404.html` | ページが見つからないとき |
+| `assets/style.css` | 見た目 (ライト / ダーク対応) |
+| `assets/favicon.svg` | タブのアイコン |
+| `CNAME` | 独自ドメイン `cifer.tech` |
+| `.nojekyll` | GitHub Pages に Jekyll の変換をさせない |
+
+## 問い合わせ先と画面写真
+
+問い合わせ先は support@cifer.tech だけです (サポートページ)。
+
+画面写真を載せるときは `assets/uitkimgui.png` (1280×720 程度) を置き、`uitkimgui/index.html` の最初の `</section>` の後に次を足します。日本語版 `ja/uitkimgui/index.html` では `src` を `../../assets/uitkimgui.png` にします。
+
+```
+<figure class="shot"><img src="../assets/uitkimgui.png" alt="UitkImgui debug windows" width="1280" height="720"></figure>
+```
+
+## 手元で見る
+
+このフォルダで次を実行し、ブラウザで http://localhost:8000/ を開きます。
+
+```
+python3 -m http.server 8000
+```
+
+## 公開の手順
+
+1. **ドメインの確認:** GitHub の CIFER-tech 組織の Settings > Pages で cifer.tech を追加し、表示された TXT レコードを DNS に入れて確認する (乗っ取り防止のため、GitHub はこれを先にすることを勧めています)。
+2. **リポジトリ:** CIFER-tech 組織に公開リポジトリ `CIFER-tech.github.io` を作り、このフォルダの中身をリポジトリのルートに置いて `main` に push する。
+3. **Pages の設定:** リポジトリの Settings > Pages で、Source を「Deploy from a branch」、ブランチを `main`、フォルダを `/ (root)` にする。Custom domain に `cifer.tech` が入っていなければ入力する。
+4. **DNS:** cifer.tech に次のレコードを入れる。ワイルドカード (`*.cifer.tech`) は使わない。
+   - A: `185.199.108.153`、`185.199.109.153`、`185.199.110.153`、`185.199.111.153`
+   - AAAA (任意): `2606:50c0:8000::153`、`2606:50c0:8001::153`、`2606:50c0:8002::153`、`2606:50c0:8003::153`
+   - CNAME: `www` → `cifer-tech.github.io`
+5. **HTTPS:** DNS が反映されて証明書ができたら、Settings > Pages の「Enforce HTTPS」をオンにする。
+
+## 気をつけること
+
+- **git-graph のアドレス:** 組織サイトに独自ドメインを当てると、同じ組織の公開中の Pages (git-graph など) も `cifer.tech/git-graph/` で開くようになります。個別のドメインを当てれば変えられます。
+- **cifer.tech の今の使い道:** cifer.tech で既に何かを公開しているなら、A レコードを変えるとそちらが見えなくなります。
+- **UPM の名前空間:** Asset Store の UPM 登録で求められる DNS の確認は、上の TXT とは別のレコードです。両方入れて構いません。
+
+手順の出典: [Managing a custom domain for your GitHub Pages site](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)、[About custom domains and GitHub Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages) (2026-12-05 時点)

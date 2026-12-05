@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UitkImgui | CIFER.tech</title>
+  <meta name="description" content="UI Toolkit で作る、Unity 6 向けの IMGUI 風デバッグ用ウィンドウ。">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../ja/">CIFER<span>.tech</span></a>
+      <nav>
+        <a href="../../ja/">ホーム</a>
+        <a href="../../ja/uitkimgui/" aria-current="page">UitkImgui</a>
+        <a href="../../ja/support/">サポート</a>
+        <a class="lang" href="../../uitkimgui/" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <h1>UitkImgui</h1>
+      <p class="lead">UI Toolkit で作る、IMGUI 風のデバッグ用ウィンドウ。</p>
+    </section>
+
+
+    <section>
+      <p>ウィンドウに <code>AddSlider</code>、<code>AddToggle</code>、<code>AddButton</code> などを呼ぶと、上から順に並びます。</p>
+      <pre><code>var win = UI.AddWindow("Camera", "Exposure");
+var exp = win.AddSlider("Value", 0f, 100f, 50f);
+win.AddButton("Reset").Clicked += () =&gt; exp.Value.Value = 50f;
+exp.Value.Changed += v =&gt; Apply(v);</code></pre>
+    </section>
+
+    <section>
+      <h2>特長</h2>
+      <ul class="features">
+        <li><strong>値の同期:</strong> UI とゲーム側の値が双方向に同期します。</li>
+        <li><strong>複数ウィンドウ:</strong> 移動、サイズ変更、閉じる、タブでの切り替えができます。</li>
+        <li><strong>配置の保存:</strong> ウィンドウの位置と表示状態が次回の起動時に戻ります。</li>
+        <li><strong>R3 対応 (任意):</strong> R3 が入っているときだけ有効になる別アセンブリです。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>動作環境</h2>
+      <p>Unity 6 以降、Input System パッケージ。</p>
+    </section>
+
+    <section>
+      <h2>お問い合わせ</h2>
+      <p><a href="../support/">サポート</a>のページをご覧ください。</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">&copy; 2026 CIFER.tech</div>
+  </footer>
+</body>
+</html>

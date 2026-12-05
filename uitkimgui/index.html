@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UitkImgui | CIFER.tech</title>
+  <meta name="description" content="IMGUI-style debug windows for Unity 6, built with UI Toolkit.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">CIFER<span>.tech</span></a>
+      <nav>
+        <a href="../">Home</a>
+        <a href="../uitkimgui/" aria-current="page">UitkImgui</a>
+        <a href="../support/">Support</a>
+        <a class="lang" href="../ja/uitkimgui/" hreflang="ja">日本語</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <h1>UitkImgui</h1>
+      <p class="lead">IMGUI-style debug windows, built with UI Toolkit.</p>
+    </section>
+
+
+    <section>
+      <p>Call <code>AddSlider</code>, <code>AddToggle</code> or <code>AddButton</code> on a window, and the controls stack from top to bottom.</p>
+      <pre><code>var win = UI.AddWindow("Camera", "Exposure");
+var exp = win.AddSlider("Value", 0f, 100f, 50f);
+win.AddButton("Reset").Clicked += () =&gt; exp.Value.Value = 50f;
+exp.Value.Changed += v =&gt; Apply(v);</code></pre>
+    </section>
+
+    <section>
+      <h2>Features</h2>
+      <ul class="features">
+        <li><strong>Two-way binding:</strong> controls and your values stay in sync.</li>
+        <li><strong>Multiple windows:</strong> drag, resize, close, and switch them from tabs.</li>
+        <li><strong>Layout saved:</strong> window positions and visibility come back on the next run.</li>
+        <li><strong>Optional R3 support:</strong> a separate assembly, enabled only when R3 is installed.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Requirements</h2>
+      <p>Unity 6 or later, Input System package.</p>
+    </section>
+
+    <section>
+      <h2>Questions</h2>
+      <p>See the <a href="../support/">Support</a> page.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">&copy; 2026 CIFER.tech</div>
+  </footer>
+</body>
+</html>
