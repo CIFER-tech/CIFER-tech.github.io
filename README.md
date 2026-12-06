@@ -11,7 +11,7 @@ Unity Asset Store の出品者プロフィールに載せる Web サイトです
 | `support/index.html` / `ja/support/index.html` | サポート (問い合わせ先) |
 | `404.html` | ページが見つからないとき |
 | `assets/style.css` | 見た目 (ライト / ダーク対応) |
-| `assets/favicon.svg` | タブのアイコン |
+| `assets/favicon.png` / `assets/apple-touch-icon.png` | タブのアイコンとホーム画面のアイコン (ロゴ「アートボード 1」を縮小) |
 | `CNAME` | 独自ドメイン `cifer.tech` |
 | `.nojekyll` | GitHub Pages に Jekyll の変換をさせない |
 
