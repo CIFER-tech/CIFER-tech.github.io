@@ -29,7 +29,7 @@ Unity Asset Store の出品者プロフィールに載せる Web サイトです
 
 ## WebGL デモ
 
-`uitkimgui/demo/` は UitkImgui 3.0.1 の .unitypackage を Unity 2022.3.62f3 の一時プロジェクトに import し、Basic サンプルのシーンだけを WebGL で書き出したものです。R3 は入れていません。圧縮は Gzip で、Decompression Fallback をオンにしています。GitHub Pages は `.gz` に Content-Encoding を付けないので、展開はブラウザ側の JS に任せます。
+`uitkimgui/demo/` は UitkImgui 3.0.1 の .unitypackage を Unity 6000.6.12f1 の一時プロジェクトに import し、Basic サンプルのシーンだけを WebGL で書き出したものです。R3 は入れていません。Personal プランでも起動直後の「Made with Unity」を消せるのが Unity 6 からなので、デモだけを Unity 6 で書き出しています。読み込み画面とフッタにも Unity のロゴを出さないテンプレートを使っています。書き出しには UitkImgui リポジトリの `tools/Build-WebGLDemo.ps1` を使います。圧縮は Gzip で、Decompression Fallback をオンにしています。GitHub Pages は `.gz` に Content-Encoding を付けないので、展開はブラウザ側の JS に任せます。
 
 ## 手元で見る
 
