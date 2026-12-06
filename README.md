@@ -8,6 +8,7 @@ Unity Asset Store の出品者プロフィールに載せる Web サイトです
 | --- | --- |
 | `index.html` / `ja/index.html` | ホーム (英語 / 日本語) |
 | `uitkimgui/index.html` / `ja/uitkimgui/index.html` | UitkImgui の紹介 |
+| `uitkimgui/demo/` | UitkImgui の Basic サンプルの WebGL デモ (英語と日本語のページから共通でリンク) |
 | `support/index.html` / `ja/support/index.html` | サポート (問い合わせ先) |
 | `404.html` | ページが見つからないとき |
 | `assets/style.css` | 見た目 (本文はライト / ダーク対応。上の帯はロゴの背景色 #312A28 で固定) |
@@ -25,6 +26,10 @@ Unity Asset Store の出品者プロフィールに載せる Web サイトです
 ```
 <figure class="shot"><img src="../assets/uitkimgui.png" alt="UitkImgui debug windows" width="1280" height="720"></figure>
 ```
+
+## WebGL デモ
+
+`uitkimgui/demo/` は UitkImgui 3.0.1 の .unitypackage を Unity 2022.3.62f3 の一時プロジェクトに import し、Basic サンプルのシーンだけを WebGL で書き出したものです。R3 は入れていません。圧縮は Gzip で、Decompression Fallback をオンにしています。GitHub Pages は `.gz` に Content-Encoding を付けないので、展開はブラウザ側の JS に任せます。
 
 ## 手元で見る
 
