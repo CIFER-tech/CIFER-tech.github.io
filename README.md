@@ -10,8 +10,9 @@ Unity Asset Store の出品者プロフィールに載せる Web サイトです
 | `uitkimgui/index.html` / `ja/uitkimgui/index.html` | UitkImgui の紹介 |
 | `support/index.html` / `ja/support/index.html` | サポート (問い合わせ先) |
 | `404.html` | ページが見つからないとき |
-| `assets/style.css` | 見た目 (ライト / ダーク対応) |
+| `assets/style.css` | 見た目 (本文はライト / ダーク対応。上の帯はロゴの背景色 #312A28 で固定) |
 | `assets/favicon.png` / `assets/apple-touch-icon.png` | タブのアイコンとホーム画面のアイコン (ロゴ「アートボード 1」を縮小) |
+| `assets/logo.png` | 上の帯のロゴ (透過版「アートボード 3」の余白を切って縮小) |
 | `CNAME` | 独自ドメイン `cifer.tech` |
 | `.nojekyll` | GitHub Pages に Jekyll の変換をさせない |
 
