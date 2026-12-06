@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UitkImgui | CIFER.tech</title>
-  <meta name="description" content="UI Toolkit で作る、Unity 6 向けの IMGUI 風デバッグ用ウィンドウ。">
+  <meta name="description" content="UI Toolkit で作った、IMGUI 風のランタイム UI。">
   <link rel="stylesheet" href="../../assets/style.css">
-  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 </head>
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="../../ja/">CIFER<span>.tech</span></a>
+      <a class="brand" href="../../ja/"><img src="../../assets/logo.png" alt="CIFER.tech" width="178" height="28"></a>
       <nav>
         <a href="../../ja/">ホーム</a>
         <a href="../../ja/uitkimgui/" aria-current="page">UitkImgui</a>
@@ -23,31 +24,36 @@
   <main class="wrap">
     <section class="hero">
       <h1>UitkImgui</h1>
-      <p class="lead">UI Toolkit で作る、IMGUI 風のデバッグ用ウィンドウ。</p>
+      <p class="lead">UI Toolkit で作った、IMGUI 風のランタイム UI。</p>
     </section>
 
-
     <section>
-      <p>ウィンドウに <code>AddSlider</code>、<code>AddToggle</code>、<code>AddButton</code> などを呼ぶと、上から順に並びます。</p>
-      <pre><code>var win = UI.AddWindow("Camera", "Exposure");
-var exp = win.AddSlider("Value", 0f, 100f, 50f);
-win.AddButton("Reset").Clicked += () =&gt; exp.Value.Value = 50f;
-exp.Value.Changed += v =&gt; Apply(v);</code></pre>
+      <p>ジャンルを作ってウィンドウを足し、<code>AddSlider</code>、<code>AddToggle</code>、<code>AddButton</code> などを呼ぶと、部品が上から順に並びます。</p>
+      <pre><code>var camera = UI.AddGenre("Camera");
+var window = camera.AddWindow("Exposure");
+var exposure = window.AddSlider("Value", 0f, 100f, 50f);
+window.AddButton("Reset").Clicked += () =&gt; exposure.Value.Value = 50f;
+exposure.Value.Subscribe(value =&gt; Apply(value)).AddTo(this);</code></pre>
     </section>
 
     <section>
       <h2>特長</h2>
       <ul class="features">
+        <li><strong>IMGUI 風の呼び出し:</strong> 部品は 1 行ずつ足せます。</li>
+        <li><strong>30 種類の部品:</strong> ボタン、スライダ、ドロップダウン、入力欄、プログレスバー、ログ、トランスポートなど。</li>
+        <li><strong>ジャンルとウィンドウ:</strong> 移動、サイズ変更、スクロール、閉じる操作ができます。位置、サイズ、表示状態は次回の起動時に戻ります。</li>
         <li><strong>値の同期:</strong> UI とゲーム側の値が双方向に同期します。</li>
-        <li><strong>複数ウィンドウ:</strong> 移動、サイズ変更、閉じる、タブでの切り替えができます。</li>
-        <li><strong>配置の保存:</strong> ウィンドウの位置と表示状態が次回の起動時に戻ります。</li>
+        <li><strong>上の帯:</strong> 時計、稼働時間、FPS を表示します。</li>
+        <li><strong>Tab で全部隠す:</strong> Tab キーで、すべてのパネルの表示を切り替えます。</li>
+        <li><strong>数値のドラッグ:</strong> 数値欄を左右にドラッグして調整できます。</li>
+        <li><strong>クリックの待機:</strong> <code>OnClickAsync</code> で、ボタンが押されるまで待てます。</li>
         <li><strong>R3 対応 (任意):</strong> R3 が入っているときだけ有効になる別アセンブリです。</li>
       </ul>
     </section>
 
     <section>
       <h2>動作環境</h2>
-      <p>Unity 6 以降、Input System パッケージ。</p>
+      <p>Unity 2022.3 以降で、Built-in、URP、HDRP に対応しています。Input System パッケージ 1.14.0 以降が必要です。</p>
     </section>
 
     <section>

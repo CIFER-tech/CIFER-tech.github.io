@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UitkImgui | CIFER.tech</title>
-  <meta name="description" content="IMGUI-style debug windows for Unity 6, built with UI Toolkit.">
+  <meta name="description" content="IMGUI-style runtime UI, built on UI Toolkit.">
   <link rel="stylesheet" href="../assets/style.css">
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 </head>
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="../">CIFER<span>.tech</span></a>
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="CIFER.tech" width="178" height="28"></a>
       <nav>
         <a href="../">Home</a>
         <a href="../uitkimgui/" aria-current="page">UitkImgui</a>
@@ -23,31 +24,36 @@
   <main class="wrap">
     <section class="hero">
       <h1>UitkImgui</h1>
-      <p class="lead">IMGUI-style debug windows, built with UI Toolkit.</p>
+      <p class="lead">IMGUI-style runtime UI, built on UI Toolkit.</p>
     </section>
 
-
     <section>
-      <p>Call <code>AddSlider</code>, <code>AddToggle</code> or <code>AddButton</code> on a window, and the controls stack from top to bottom.</p>
-      <pre><code>var win = UI.AddWindow("Camera", "Exposure");
-var exp = win.AddSlider("Value", 0f, 100f, 50f);
-win.AddButton("Reset").Clicked += () =&gt; exp.Value.Value = 50f;
-exp.Value.Changed += v =&gt; Apply(v);</code></pre>
+      <p>Create a genre, add a window, then call <code>AddSlider</code>, <code>AddToggle</code> or <code>AddButton</code>, and the controls stack from top to bottom.</p>
+      <pre><code>var camera = UI.AddGenre("Camera");
+var window = camera.AddWindow("Exposure");
+var exposure = window.AddSlider("Value", 0f, 100f, 50f);
+window.AddButton("Reset").Clicked += () =&gt; exposure.Value.Value = 50f;
+exposure.Value.Subscribe(value =&gt; Apply(value)).AddTo(this);</code></pre>
     </section>
 
     <section>
       <h2>Features</h2>
       <ul class="features">
+        <li><strong>IMGUI-style calls:</strong> add each control with one line.</li>
+        <li><strong>30 control types:</strong> buttons, sliders, dropdowns, fields, progress bars, a log, a transport and more.</li>
+        <li><strong>Genres and windows:</strong> drag, resize, scroll and close them. Position, size and visibility come back on the next run.</li>
         <li><strong>Two-way binding:</strong> controls and your values stay in sync.</li>
-        <li><strong>Multiple windows:</strong> drag, resize, close, and switch them from tabs.</li>
-        <li><strong>Layout saved:</strong> window positions and visibility come back on the next run.</li>
+        <li><strong>Status bar:</strong> a top bar shows the clock, uptime and FPS.</li>
+        <li><strong>Quick hide:</strong> press Tab to hide or show all panels.</li>
+        <li><strong>Drag to adjust numbers:</strong> drag left or right on any number field.</li>
+        <li><strong>Await a click:</strong> <code>OnClickAsync</code> waits until a button is pressed.</li>
         <li><strong>Optional R3 support:</strong> a separate assembly, enabled only when R3 is installed.</li>
       </ul>
     </section>
 
     <section>
       <h2>Requirements</h2>
-      <p>Unity 6 or later, Input System package.</p>
+      <p>Unity 2022.3 or later, with the Built-in Render Pipeline, URP or HDRP. Input System package 1.14.0 or later.</p>
     </section>
 
     <section>
