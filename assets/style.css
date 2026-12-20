@@ -32,6 +32,7 @@ body {
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
+site-header { display: block; }
 .site-header { background: #312a28; border-bottom: 1px solid #312a28; }
 .site-header .wrap {
   display: flex; align-items: center; justify-content: space-between;
@@ -55,6 +56,7 @@ h3 { font-size: 1.1rem; margin: 0 0 6px; }
 .demo { margin: 12px 0 0; }
 
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+.card + .card { margin-top: 16px; }
 .card p { margin: 0 0 8px; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; }
 .card .links { margin: 0; }
