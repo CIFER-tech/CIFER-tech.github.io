@@ -32,6 +32,7 @@ body {
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
+site-header { display: block; }
 .site-header { background: #312a28; border-bottom: 1px solid #312a28; }
 .site-header .wrap {
   display: flex; align-items: center; justify-content: space-between;
