@@ -21,6 +21,7 @@ Unity Asset Store の出品者プロフィールに載せる Web サイトです
 | `index.html` / `ja/index.html` | ホーム (英語 / 日本語) |
 | `uitkimgui/index.html` / `ja/uitkimgui/index.html` | UitkImgui の紹介 |
 | `uitkimgui/demo/` | UitkImgui の Basic サンプルの WebGL デモ (英語と日本語のページから共通でリンク) |
+| `uitkimgui/demo.mp4` / `uitkimgui/poster.jpg` | UitkImgui の紹介動画と、再生前の画像 (英語と日本語のページで共通。UitkImgui リポジトリの `AssetStore/video/source/` で作る) |
 | `asyncfiledialog/index.html` / `ja/asyncfiledialog/index.html` | AsyncFileDialog の紹介 |
 | `asyncfiledialog/demo/` | AsyncFileDialog の Basic サンプルの WebGL デモ (英語と日本語のページから共通でリンク) |
 | `extrawindow/index.html` / `ja/extrawindow/index.html` | ExtraWindow の紹介 |
