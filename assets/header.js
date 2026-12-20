@@ -5,8 +5,7 @@ customElements.define('site-header', class extends HTMLElement {
     const page = this.getAttribute('page');
     const links = [
       ['home', isJapanese ? 'ホーム' : 'Home'],
-      ['uitkimgui', 'UitkImgui'],
-      ['asyncfiledialog', 'AsyncFileDialog'],
+      ...window.ciferProducts.map(({ slug, name }) => [slug, name]),
       ['support', isJapanese ? 'サポート' : 'Support'],
     ];
     const pathOf = (root, name) => !name || name === 'home' ? root : `${root}${name}/`;
@@ -24,5 +23,21 @@ customElements.define('site-header', class extends HTMLElement {
           </nav>
         </div>
       </header>`;
+  }
+});
+
+customElements.define('product-list', class extends HTMLElement {
+  connectedCallback() {
+    const language = document.documentElement.lang === 'ja' ? 'ja' : 'en';
+    const [root, details] = language === 'ja' ? ['/ja/', '詳しく'] : ['/', 'Details'];
+
+    this.innerHTML = window.ciferProducts.map(({ slug, name, summary }) => `
+      <article class="card">
+        <h3><a href="${root}${slug}/">${name}</a></h3>
+        <p>${summary[language]}</p>
+        <p class="links">
+          <a href="${root}${slug}/">${details}</a>
+        </p>
+      </article>`).join('');
   }
 });
