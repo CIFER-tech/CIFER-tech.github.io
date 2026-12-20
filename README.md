@@ -53,7 +53,7 @@ Unity Asset Store の出品者プロフィールに載せる Web サイトです
 
 `uitkimgui/demo/` は UitkImgui 3.1.1 の .unitypackage を Unity 6000.6.12f1 の一時プロジェクトに import し、Basic サンプルのシーンだけを WebGL で書き出したものです。R3 は入れていません。Personal プランでも起動直後の「Made with Unity」を消せるのが Unity 6 からなので、デモだけを Unity 6 で書き出しています。ページは `assets/demo.js` が組み立てるので、読み込み画面とフッタに Unity のロゴは出ません。書き出しには UitkImgui リポジトリの `tools/Build-WebGLDemo.ps1` を使います。このスクリプトは、隣のフォルダにあるこのリポジトリの `uitkimgui/demo/Build/` を直接入れ替えます。圧縮は Gzip で、Decompression Fallback をオンにしています。GitHub Pages は `.gz` に Content-Encoding を付けないので、展開はブラウザ側の JS に任せます。
 
-`asyncfiledialog/demo/` も同じ作り方です。AsyncFileDialog リポジトリの `tools/Build-WebGLDemo.ps1` で書き出します。
+`asyncfiledialog/demo/` は AsyncFileDialog リポジトリの `tools/Build-WebGLDemo.ps1` で書き出します。Unity 6000.6 の書き出しは起動直後に停止するので、このデモは Unity 2022.3 で書き出しています。
 
 ## 手元で見る
 
