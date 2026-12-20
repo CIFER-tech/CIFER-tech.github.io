@@ -20,6 +20,8 @@
       <p class="demo"><a href="demo/">Try the demo</a> in your browser. Tested in Chrome.</p>
     </section>
 
+    <figure class="shot"><video src="demo.mp4" poster="poster.jpg" controls muted loop playsinline preload="metadata" width="1280" height="720" aria-label="AsyncFileDialog demo on Windows"></video></figure>
+
     <section>
       <p>Rendering, <code>Update</code>, audio and networking keep running while a dialog is open.</p>
       <pre><code>string path = await AsyncFileDialog.OpenFileAsync("Open");
