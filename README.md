@@ -2,6 +2,16 @@
 
 Unity Asset Store の出品者プロフィールに載せる Web サイトです。英語と日本語のページが 4 つずつあり、cifer.tech で GitHub Pages から公開する前提です。
 
+## 公開中のページ
+
+| ページ | 英語 | 日本語 |
+| --- | --- | --- |
+| ホーム | https://cifer.tech/ | https://cifer.tech/ja/ |
+| UitkImgui | https://cifer.tech/uitkimgui/ | https://cifer.tech/ja/uitkimgui/ |
+| UitkImgui のデモ | https://cifer.tech/uitkimgui/demo/ | (英語と共通) |
+| AsyncFileDialog | https://cifer.tech/asyncfiledialog/ | https://cifer.tech/ja/asyncfiledialog/ |
+| サポート | https://cifer.tech/support/ | https://cifer.tech/ja/support/ |
+
 ## ファイル
 
 | ファイル | 中身 |
