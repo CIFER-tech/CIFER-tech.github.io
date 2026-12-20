@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ExtraWindow | CIFER.tech</title>
+  <meta name="description" content="ディスプレイ 1 台のまま、Unity アプリから OS のウィンドウを追加で開けます。">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <script src="/assets/products.js"></script>
+  <script src="/assets/header.js"></script>
+</head>
+<body>
+  <site-header page="extrawindow"></site-header>
+  <main class="wrap">
+    <section class="hero">
+      <h1>ExtraWindow</h1>
+      <p class="lead">ディスプレイ 1 台のまま、Unity アプリから OS のウィンドウを追加で開けます。</p>
+    </section>
+
+    <figure class="shot"><video src="../../extrawindow/demo.mp4" poster="../../extrawindow/poster.jpg" controls muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Windows で動かした ExtraWindow のデモ"></video></figure>
+
+    <section>
+      <p>各ウィンドウにはカメラ、RenderTexture、UI Toolkit のパネルを表示でき、入力はウィンドウごとに受け取れます。<code>Display.Activate</code> は使いません。</p>
+      <pre><code>var options = new ExtraWindowOptions { Title = "Sub", Size = new Vector2Int(640, 360) };
+var window = ExtraWindow.Open(options);
+window.Show(subCamera);
+window.Resized += size =&gt; Debug.Log(size);</code></pre>
+    </section>
+
+    <section>
+      <h2>特長</h2>
+      <ul class="features">
+        <li><strong>OS のウィンドウを追加:</strong> コードから開く、閉じる、移動、サイズ変更ができます。</li>
+        <li><strong>3 種類の表示内容:</strong> Camera、RenderTexture、UI Toolkit の PanelSettings。</li>
+        <li><strong>ウィンドウごとの入力:</strong> ポインタ、スクロール、キー、文字、フォーカスのイベントを受け取れます。</li>
+        <li><strong>UI Toolkit の入力:</strong> クリック、ドラッグ、スクロール、キーボード、テキスト入力がパネルに届きます。</li>
+        <li><strong>Input System 対応:</strong> 追加したウィンドウの入力が Mouse.current と Keyboard.current に統合されます (Input System 1.4 以降)。</li>
+        <li><strong>IME:</strong> 変換中の文字が UI Toolkit のテキスト欄のキャレット位置に表示されます。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>動作環境</h2>
+      <p>Direct3D 11 か 12 の Windows (x64)、または Metal の macOS 11 以降に対応しています。Unity 2022.3 以降で、Built-in、URP、HDRP に対応しています。macOS のプラグインは Intel と Apple silicon の両方に対応しますが、テストは Intel のみです。</p>
+    </section>
+
+    <section>
+      <h2>お問い合わせ</h2>
+      <p><a href="../support/">サポート</a>のページをご覧ください。</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">&copy; 2026 CIFER.tech</div>
+  </footer>
+</body>
+</html>

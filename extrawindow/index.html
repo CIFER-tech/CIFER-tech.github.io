@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ExtraWindow | CIFER.tech</title>
+  <meta name="description" content="Open extra OS windows from your Unity app on a single display.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <script src="/assets/products.js"></script>
+  <script src="/assets/header.js"></script>
+</head>
+<body>
+  <site-header page="extrawindow"></site-header>
+  <main class="wrap">
+    <section class="hero">
+      <h1>ExtraWindow</h1>
+      <p class="lead">Open extra OS windows from your Unity app on a single display.</p>
+    </section>
+
+    <figure class="shot"><video src="demo.mp4" poster="poster.jpg" controls muted loop playsinline preload="metadata" width="1280" height="720" aria-label="ExtraWindow demo on Windows"></video></figure>
+
+    <section>
+      <p>Show a camera, a RenderTexture or a UI Toolkit panel in each window, with per-window input. It does not use <code>Display.Activate</code>.</p>
+      <pre><code>var options = new ExtraWindowOptions { Title = "Sub", Size = new Vector2Int(640, 360) };
+var window = ExtraWindow.Open(options);
+window.Show(subCamera);
+window.Resized += size =&gt; Debug.Log(size);</code></pre>
+    </section>
+
+    <section>
+      <h2>Features</h2>
+      <ul class="features">
+        <li><strong>Extra OS windows:</strong> open, close, move and resize them from code.</li>
+        <li><strong>Three content types:</strong> a Camera, a RenderTexture, or a UI Toolkit PanelSettings.</li>
+        <li><strong>Input per window:</strong> pointer, scroll, key, character and focus events.</li>
+        <li><strong>UI Toolkit input:</strong> clicks, drags, scrolling, keyboard and text input reach the panel.</li>
+        <li><strong>Input System support:</strong> input from extra windows is merged into Mouse.current and Keyboard.current (Input System 1.4 or later).</li>
+        <li><strong>IME:</strong> text being composed appears at the caret in UI Toolkit text fields.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Requirements</h2>
+      <p>Windows (x64) with Direct3D 11 or 12, or macOS 11 or later with Metal. Unity 2022.3 or later, with the Built-in Render Pipeline, URP or HDRP. The universal macOS plugin has been tested on Intel only.</p>
+    </section>
+
+    <section>
+      <h2>Questions</h2>
+      <p>See the <a href="../support/">Support</a> page.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">&copy; 2026 CIFER.tech</div>
+  </footer>
+</body>
+</html>
