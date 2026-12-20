@@ -23,11 +23,19 @@ Unity Asset Store の出品者プロフィールに載せる Web サイトです
 | `support/index.html` / `ja/support/index.html` | サポート (問い合わせ先) |
 | `404.html` | ページが見つからないとき |
 | `assets/style.css` | 見た目 (本文はライト / ダーク対応。上の帯はロゴの背景色 #312A28 で固定) |
-| `assets/header.js` | 全ページ共通のヘッダ。リンクを変えるときはこのファイルだけを直す |
+| `assets/products.js` | 商品の一覧。ヘッダのリンクとホームの商品カードはここから作る |
+| `assets/header.js` | 全ページ共通のヘッダと、ホームの商品カード |
+| `assets/demo.js` | WebGL デモのページの共通部分 |
 | `assets/favicon.png` / `assets/apple-touch-icon.png` | タブのアイコンとホーム画面のアイコン (ロゴ「アートボード 1」を縮小) |
 | `assets/logo.png` | 上の帯のロゴ (透過版「アートボード 3」の余白を切って縮小) |
 | `CNAME` | 独自ドメイン `cifer.tech` |
 | `.nojekyll` | GitHub Pages に Jekyll の変換をさせない |
+
+## 商品を足すとき
+
+1. `assets/products.js` に 1 件足す。
+2. `<slug>/index.html` と `ja/<slug>/index.html` に紹介ページを作る。
+3. デモがあれば、`<slug>/demo/Build/` に WebGL の書き出しを置き、`uitkimgui/demo/index.html` をコピーして `<title>` を変える。書き出しのファイル名は `demo.*` にする。
 
 ## 問い合わせ先と画面写真
 
@@ -41,7 +49,7 @@ Unity Asset Store の出品者プロフィールに載せる Web サイトです
 
 ## WebGL デモ
 
-`uitkimgui/demo/` は UitkImgui 3.1.1 の .unitypackage を Unity 6000.6.12f1 の一時プロジェクトに import し、Basic サンプルのシーンだけを WebGL で書き出したものです。R3 は入れていません。Personal プランでも起動直後の「Made with Unity」を消せるのが Unity 6 からなので、デモだけを Unity 6 で書き出しています。読み込み画面とフッタにも Unity のロゴを出さないテンプレートを使っています。書き出しには UitkImgui リポジトリの `tools/Build-WebGLDemo.ps1` を使います。圧縮は Gzip で、Decompression Fallback をオンにしています。GitHub Pages は `.gz` に Content-Encoding を付けないので、展開はブラウザ側の JS に任せます。
+`uitkimgui/demo/` は UitkImgui 3.1.1 の .unitypackage を Unity 6000.6.12f1 の一時プロジェクトに import し、Basic サンプルのシーンだけを WebGL で書き出したものです。R3 は入れていません。Personal プランでも起動直後の「Made with Unity」を消せるのが Unity 6 からなので、デモだけを Unity 6 で書き出しています。ページは `assets/demo.js` が組み立てるので、読み込み画面とフッタに Unity のロゴは出ません。書き出しには UitkImgui リポジトリの `tools/Build-WebGLDemo.ps1` を使います。このスクリプトは、隣のフォルダにあるこのリポジトリの `uitkimgui/demo/Build/` を直接入れ替えます。圧縮は Gzip で、Decompression Fallback をオンにしています。GitHub Pages は `.gz` に Content-Encoding を付けないので、展開はブラウザ側の JS に任せます。
 
 ## 手元で見る
 
