@@ -15,4 +15,12 @@ window.ciferProducts = [
       ja: '開いている間もアプリが止まらない、ネイティブのファイル選択ダイアログです。',
     },
   },
+  {
+    slug: 'extrawindow',
+    name: 'ExtraWindow',
+    summary: {
+      en: 'Open extra OS windows from your Unity app on a single display, each with a camera, a RenderTexture or a UI Toolkit panel.',
+      ja: 'ディスプレイ 1 台のまま、Unity アプリから OS のウィンドウを追加で開けます。カメラ、RenderTexture、UI Toolkit のパネルを表示できます。',
+    },
+  },
 ];

@@ -1,6 +1,6 @@
 # CIFER.tech 出品者サイト
 
-Unity Asset Store の出品者プロフィールに載せる Web サイトです。英語と日本語のページが 4 つずつあり、cifer.tech で GitHub Pages から公開する前提です。
+Unity Asset Store の出品者プロフィールに載せる Web サイトです。英語と日本語のページが 5 つずつあり、cifer.tech で GitHub Pages から公開する前提です。
 
 ## 公開中のページ
 
@@ -11,6 +11,7 @@ Unity Asset Store の出品者プロフィールに載せる Web サイトです
 | UitkImgui のデモ | https://cifer.tech/uitkimgui/demo/ | (英語と共通) |
 | AsyncFileDialog | https://cifer.tech/asyncfiledialog/ | https://cifer.tech/ja/asyncfiledialog/ |
 | AsyncFileDialog のデモ | https://cifer.tech/asyncfiledialog/demo/ | (英語と共通) |
+| ExtraWindow | https://cifer.tech/extrawindow/ | https://cifer.tech/ja/extrawindow/ |
 | サポート | https://cifer.tech/support/ | https://cifer.tech/ja/support/ |
 
 ## ファイル
@@ -22,6 +23,8 @@ Unity Asset Store の出品者プロフィールに載せる Web サイトです
 | `uitkimgui/demo/` | UitkImgui の Basic サンプルの WebGL デモ (英語と日本語のページから共通でリンク) |
 | `asyncfiledialog/index.html` / `ja/asyncfiledialog/index.html` | AsyncFileDialog の紹介 |
 | `asyncfiledialog/demo/` | AsyncFileDialog の Basic サンプルの WebGL デモ (英語と日本語のページから共通でリンク) |
+| `extrawindow/index.html` / `ja/extrawindow/index.html` | ExtraWindow の紹介 |
+| `extrawindow/demo.mp4` / `extrawindow/poster.jpg` | ExtraWindow の紹介動画と、再生前の画像 (英語と日本語のページで共通) |
 | `support/index.html` / `ja/support/index.html` | サポート (問い合わせ先) |
 | `404.html` | ページが見つからないとき |
 | `assets/style.css` | 見た目 (本文はライト / ダーク対応。上の帯はロゴの背景色 #312A28 で固定) |
@@ -54,6 +57,10 @@ Unity Asset Store の出品者プロフィールに載せる Web サイトです
 `uitkimgui/demo/` は UitkImgui 3.1.1 の .unitypackage を Unity 6000.6.12f1 の一時プロジェクトに import し、Basic サンプルのシーンだけを WebGL で書き出したものです。R3 は入れていません。Personal プランでも起動直後の「Made with Unity」を消せるのが Unity 6 からなので、デモだけを Unity 6 で書き出しています。ページは `assets/demo.js` が組み立てるので、読み込み画面とフッタに Unity のロゴは出ません。書き出しには UitkImgui リポジトリの `tools/Build-WebGLDemo.ps1` を使います。このスクリプトは、隣のフォルダにあるこのリポジトリの `uitkimgui/demo/Build/` を直接入れ替えます。圧縮は Gzip で、Decompression Fallback をオンにしています。GitHub Pages は `.gz` に Content-Encoding を付けないので、展開はブラウザ側の JS に任せます。
 
 `asyncfiledialog/demo/` は AsyncFileDialog リポジトリの `tools/Build-WebGLDemo.ps1` で書き出します。Unity 6000.6 の書き出しは起動直後に停止するので、このデモは Unity 2022.3 で書き出しています。
+
+## ExtraWindow のデモ
+
+ExtraWindow は OS のウィンドウを開くので、WebGL にはできません。代わりに紹介動画を置きます。動画は ExtraWindow リポジトリの `tools/Build-Demo.ps1` と `tools/Record-DemoVideo.ps1` で作ります。デモのアプリは製品の DLL を取り出せるので配りません。
 
 ## 手元で見る
 
