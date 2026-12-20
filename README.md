@@ -1,6 +1,6 @@
 # CIFER.tech 出品者サイト
 
-Unity Asset Store の出品者プロフィールに載せる Web サイトです。英語と日本語のページが 3 つずつあり、cifer.tech で GitHub Pages から公開する前提です。
+Unity Asset Store の出品者プロフィールに載せる Web サイトです。英語と日本語のページが 4 つずつあり、cifer.tech で GitHub Pages から公開する前提です。
 
 ## ファイル
 
@@ -9,6 +9,7 @@ Unity Asset Store の出品者プロフィールに載せる Web サイトです
 | `index.html` / `ja/index.html` | ホーム (英語 / 日本語) |
 | `uitkimgui/index.html` / `ja/uitkimgui/index.html` | UitkImgui の紹介 |
 | `uitkimgui/demo/` | UitkImgui の Basic サンプルの WebGL デモ (英語と日本語のページから共通でリンク) |
+| `asyncfiledialog/index.html` / `ja/asyncfiledialog/index.html` | AsyncFileDialog の紹介 |
 | `support/index.html` / `ja/support/index.html` | サポート (問い合わせ先) |
 | `404.html` | ページが見つからないとき |
 | `assets/style.css` | 見た目 (本文はライト / ダーク対応。上の帯はロゴの背景色 #312A28 で固定) |

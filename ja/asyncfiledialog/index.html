@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AsyncFileDialog | CIFER.tech</title>
+  <meta name="description" content="アプリを止めない、Unity 向けのネイティブのファイル選択ダイアログ。">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../ja/"><img src="../../assets/logo.png" alt="CIFER.tech" width="178" height="28"></a>
+      <nav>
+        <a href="../../ja/">ホーム</a>
+        <a href="../../ja/uitkimgui/">UitkImgui</a>
+        <a href="../../ja/asyncfiledialog/" aria-current="page">AsyncFileDialog</a>
+        <a href="../../ja/support/">サポート</a>
+        <a class="lang" href="../../asyncfiledialog/" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <h1>AsyncFileDialog</h1>
+      <p class="lead">アプリを止めない、Unity 向けのネイティブのファイル選択ダイアログ。</p>
+    </section>
+
+    <section>
+      <p>ダイアログを開いている間も、描画、<code>Update</code>、音声、通信が動き続けます。</p>
+      <pre><code>string path = await AsyncFileDialog.OpenFileAsync("Open");
+string[] paths = await AsyncFileDialog.OpenFilesAsync();
+string savePath = await AsyncFileDialog.SaveFileAsync(defaultName: "untitled");
+string folder = await AsyncFileDialog.OpenFolderAsync();</code></pre>
+    </section>
+
+    <section>
+      <h2>特長</h2>
+      <ul class="features">
+        <li><strong>ダイアログ:</strong> ファイルを開く、複数のファイルを開く、保存する、フォルダを選ぶ。</li>
+        <li><strong>呼び方:</strong> <code>Task</code>、<code>Awaitable</code> (Unity 2023.1 以降)、コールバック。</li>
+        <li><strong>フィルタ:</strong> 選べるファイルの種類を指定できます。</li>
+        <li><strong>コードから閉じる:</strong> <code>CancellationToken</code> でダイアログを閉じられます。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>動作環境</h2>
+      <p>Unity 2022.3 以降。Windows と macOS の Editor とスタンドアロンのプレイヤで動きます。Linux への対応は実験的です。</p>
+    </section>
+
+    <section>
+      <h2>お問い合わせ</h2>
+      <p><a href="../support/">サポート</a>のページをご覧ください。</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">&copy; 2026 CIFER.tech</div>
+  </footer>
+</body>
+</html>

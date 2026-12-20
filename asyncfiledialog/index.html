@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AsyncFileDialog | CIFER.tech</title>
+  <meta name="description" content="Native file dialogs for Unity that do not freeze your app.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/logo.png" alt="CIFER.tech" width="178" height="28"></a>
+      <nav>
+        <a href="../">Home</a>
+        <a href="../uitkimgui/">UitkImgui</a>
+        <a href="../asyncfiledialog/" aria-current="page">AsyncFileDialog</a>
+        <a href="../support/">Support</a>
+        <a class="lang" href="../ja/asyncfiledialog/" hreflang="ja">日本語</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <h1>AsyncFileDialog</h1>
+      <p class="lead">Native file dialogs for Unity that do not freeze your app.</p>
+    </section>
+
+    <section>
+      <p>Rendering, <code>Update</code>, audio and networking keep running while a dialog is open.</p>
+      <pre><code>string path = await AsyncFileDialog.OpenFileAsync("Open");
+string[] paths = await AsyncFileDialog.OpenFilesAsync();
+string savePath = await AsyncFileDialog.SaveFileAsync(defaultName: "untitled");
+string folder = await AsyncFileDialog.OpenFolderAsync();</code></pre>
+    </section>
+
+    <section>
+      <h2>Features</h2>
+      <ul class="features">
+        <li><strong>Dialogs:</strong> open file, open multiple files, save file, select folder.</li>
+        <li><strong>Call styles:</strong> <code>Task</code>, <code>Awaitable</code> (Unity 2023.1 or later) and callbacks.</li>
+        <li><strong>Filters:</strong> choose the file types the user can select.</li>
+        <li><strong>Cancel from code:</strong> a <code>CancellationToken</code> closes the dialog.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Requirements</h2>
+      <p>Unity 2022.3 or later. Windows and macOS, in the Editor and standalone players. Linux support is experimental.</p>
+    </section>
+
+    <section>
+      <h2>Questions</h2>
+      <p>See the <a href="../support/">Support</a> page.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">&copy; 2026 CIFER.tech</div>
+  </footer>
+</body>
+</html>
